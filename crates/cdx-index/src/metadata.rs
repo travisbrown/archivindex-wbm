@@ -260,6 +260,8 @@ impl MetadataDb {
     /// Iterate every capture in the store as `(digest, capture)` pairs, ordered by digest and then
     /// by timestamp.
     ///
+    /// Keep the store open until iteration finishes; dropping it closes the underlying database.
+    ///
     /// # Errors
     ///
     /// Returns an error if the read transaction cannot be opened; per-digest decoding errors are
@@ -274,7 +276,7 @@ impl MetadataDb {
             .db
             .begin_read()?
             .open_table(CAPTURES)?
-            .range::<&[u8; 20]>(..)?;
+            .range_owned(..)?;
 
         Ok(range.flat_map(|entry| {
             let decoded = entry.map_err(Error::from).and_then(|(key, value)| {
@@ -499,6 +501,24 @@ mod tests {
             db.insert(digest, timestamp("20220601000000"), "http://example.com/"),
             Err(Error::DecodeTruncatedEntry)
         ));
+    }
+
+    #[test]
+    fn iterator_preserves_snapshot_across_inserts() {
+        let (_dir, db) = open_db();
+        let digest = Sha1Digest([1; 20]);
+        db.insert(digest, timestamp("20230101000000"), "https://example.com/a")
+            .expect("insert original");
+        let captures = db.iter_all().expect("open iterator");
+
+        db.insert(digest, timestamp("20230201000000"), "https://example.com/b")
+            .expect("insert later capture");
+        assert_eq!(
+            captures
+                .collect::<Result<Vec<_>, _>>()
+                .expect("iterate snapshot"),
+            [(digest, capture("https://example.com/a", "20230101000000"))]
+        );
     }
 
     #[test]

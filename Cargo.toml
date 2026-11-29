@@ -38,7 +38,7 @@ default-members = [
 authors = ["Travis Brown <travisrobertbrown@gmail.com>"]
 repository = "https://github.com/travisbrown/archivindex-wbm"
 edition = "2024"
-rust-version = "1.98"
+rust-version = "1.100"
 license = "AGPL-3.0-only"
 readme = "README.md"
 version = "0.1.0"
@@ -88,7 +88,7 @@ libz-sys = "1.1.31"
 prefix-file-tree = "0.5"
 proptest = { version = "1.12", features = ["attr-macro"] }
 rayon = "1"
-redb = "4"
+redb = "5"
 reqwest = { version = "0.13", features = ["json"] }
 rusqlite = "0.43"
 serde = { version = "1", features = ["derive"] }

@@ -15,7 +15,7 @@ use archivindex_wbm::digest::{Digest, Sha1Digest};
 use archivindex_wbm::item::UrlParts;
 use archivindex_wbm::timestamp::Timestamp;
 use jiff::SignedDuration;
-use redb::{Database, ReadableDatabase, ReadableTableMetadata, TableDefinition};
+use redb::{Database, ReadableDatabase, ReadableTable, ReadableTableMetadata, TableDefinition};
 
 /// Key and value type of every table here: raw bytes, which redb orders lexicographically. All
 /// encoding and decoding is done by this crate, so redb never needs to understand the payloads.
@@ -209,6 +209,7 @@ pub enum Error {
 /// On-disk CDX item index.
 ///
 /// Reads use consistent redb snapshots; returned iterators keep their read transaction alive.
+/// Keep the index open until iteration finishes; dropping it closes the underlying database.
 /// Each write operation commits its own transaction.
 pub struct CdxIndex {
     db: Database,
@@ -493,7 +494,7 @@ fn prefix_upper_bound(prefix: &[u8]) -> Option<Vec<u8>> {
 /// The range keeps the read transaction that produced it alive on its own, so the returned iterator
 /// borrows neither the table nor the index it came from.
 fn decode_items(
-    range: redb::Range<'static, Bytes, Bytes>,
+    range: redb::OwnedRange<Bytes, Bytes>,
 ) -> impl Iterator<Item = Result<StoredItem, Error>> {
     range.map(|entry| {
         let (key, value) = entry?;
@@ -603,8 +604,8 @@ impl CdxIndex {
         let prefix_bytes = prefix.as_bytes();
         let upper = prefix_upper_bound(prefix_bytes);
 
-        // `range` copies its bounds, so the borrowed prefix need not outlive this call.
-        Ok(decode_items(items_table.range::<&[u8]>(prefix_bounds(
+        // `range_owned` copies its bounds, so the borrowed prefix need not outlive this call.
+        Ok(decode_items(items_table.range_owned(prefix_bounds(
             prefix_bytes,
             upper.as_deref(),
         ))?))
@@ -632,11 +633,10 @@ impl CdxIndex {
 
         let upper = prefix_upper_bound(&digest.0);
         let index_entries =
-            digests_table.range::<&[u8]>(prefix_bounds(&digest.0, upper.as_deref()))?;
+            digests_table.range_owned(prefix_bounds(&digest.0, upper.as_deref()))?;
 
-        // A redb read-only table and its ranges hold their own references to the transaction rather
-        // than borrowing it, so moving the table into the closure keeps both tables (and the
-        // snapshot they share) alive for exactly as long as the returned iterator.
+        // The table and owned range each keep the shared read transaction alive, preserving its
+        // snapshot until the returned iterator is dropped.
         Ok(index_entries.filter_map(move |entry| {
             let decoded = entry.map_err(Error::from).and_then(|(key, _value)| {
                 // The digest key layout is `20 bytes digest || surt || NUL || 8 bytes timestamp`,
@@ -703,7 +703,7 @@ impl CdxIndex {
     ) -> Result<impl Iterator<Item = Result<StoredItem, Error>> + use<>, Error> {
         let items_table = self.db.begin_read()?.open_table(ITEMS)?;
 
-        Ok(decode_items(items_table.range::<&[u8]>(..)?))
+        Ok(decode_items(items_table.range_owned(..)?))
     }
 
     /// Get the effective status of an item, lazily resolving expired `InProgress` timeouts back to
@@ -868,6 +868,48 @@ mod tests {
             "https://example.com/b"
         );
         assert_eq!(index.get("com,example)/c", 0).expect("get"), None);
+    }
+
+    #[test]
+    fn iterators_preserve_snapshots_across_updates() {
+        let (_dir, index) = open_index();
+        let digest = Sha1Digest([7; 20]);
+        let original = item(
+            "com,example)/a",
+            "20200101120000",
+            "https://example.com/a",
+            Digest::Valid(digest),
+            Some(1234),
+        );
+        index.insert(&original).expect("insert original");
+        let expected = index
+            .get(original.key.as_str(), i64::from(original.timestamp))
+            .expect("get original")
+            .expect("present");
+
+        let all = index.iter_all().expect("all items");
+        let prefix = index
+            .iter_by_surt_prefix("com,example)")
+            .expect("prefix items");
+        let by_digest = index.iter_by_digest(digest).expect("digest items");
+
+        index
+            .insert(&Item {
+                digest: Digest::Valid(Sha1Digest([8; 20])),
+                length: Some(5678),
+                ..original
+            })
+            .expect("replace original");
+        for result in [
+            all.collect::<Result<Vec<_>, _>>(),
+            prefix.collect::<Result<Vec<_>, _>>(),
+            by_digest.collect::<Result<Vec<_>, _>>(),
+        ] {
+            assert_eq!(
+                result.expect("iterate snapshot"),
+                std::slice::from_ref(&expected)
+            );
+        }
     }
 
     #[test]
