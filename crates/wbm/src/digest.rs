@@ -188,8 +188,8 @@ impl From<Sha1Digest> for Digest<'_> {
 
 #[cfg(feature = "sqlite")]
 impl rusqlite::types::ToSql for Digest<'_> {
-    fn to_sql(&self) -> rusqlite::Result<rusqlite::types::ToSqlOutput<'_>> {
-        Ok(rusqlite::types::ToSqlOutput::from(self.to_string()))
+    fn to_sql(&self, output: rusqlite::types::Assign<'_>) -> rusqlite::Result<()> {
+        output.assign_transient_text(self.to_string())
     }
 }
 
@@ -297,8 +297,8 @@ impl Serialize for Sha1Digest {
 
 #[cfg(feature = "sqlite")]
 impl rusqlite::types::ToSql for Sha1Digest {
-    fn to_sql(&self) -> rusqlite::Result<rusqlite::types::ToSqlOutput<'_>> {
-        Ok(rusqlite::types::ToSqlOutput::from(self.0.as_slice()))
+    fn to_sql(&self, output: rusqlite::types::Assign<'_>) -> rusqlite::Result<()> {
+        output.assign_transient_blob(self.0.as_slice())
     }
 }
 

@@ -146,8 +146,8 @@ impl rusqlite::types::FromSql for Timestamp {
 
 #[cfg(feature = "sqlite")]
 impl rusqlite::ToSql for Timestamp {
-    fn to_sql(&self) -> rusqlite::Result<rusqlite::types::ToSqlOutput<'_>> {
-        Ok(rusqlite::types::ToSqlOutput::from(i64::from(*self)))
+    fn to_sql(&self, output: rusqlite::types::Assign<'_>) -> rusqlite::Result<()> {
+        output.assign_int(i64::from(*self))
     }
 }
 

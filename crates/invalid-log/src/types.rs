@@ -1,7 +1,7 @@
 //! Shared column types for the invalid log, including a timestamp wrapper that stores values as
 //! Unix-epoch seconds in SQLite.
 use jiff::{RoundMode, Timestamp, TimestampRound, Unit};
-use rusqlite::types::{FromSql, FromSqlError, FromSqlResult, ToSql, ToSqlOutput, ValueRef};
+use rusqlite::types::{Assign, FromSql, FromSqlError, FromSqlResult, ToSql, ValueRef};
 
 /// A [`Timestamp`] stored as whole Unix seconds in SQLite.
 ///
@@ -21,8 +21,8 @@ impl FromSql for TimestampSecond {
 }
 
 impl ToSql for TimestampSecond {
-    fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-        Ok(ToSqlOutput::from(self.0.as_second()))
+    fn to_sql(&self, output: Assign<'_>) -> rusqlite::Result<()> {
+        output.assign_int(self.0.as_second())
     }
 }
 
