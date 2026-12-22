@@ -128,7 +128,7 @@ dependencies = [
 [[package]]
 name = "archivindex-cdx"
 version = "0.1.0"
-source = "git+https://github.com/travisbrown/archivindex#7b548d3c1a6e246812266889ecac6645f161623c"
+source = "git+https://github.com/travisbrown/archivindex#c6e4f1e69b9992eaf0e2812d242b68deab4924ed"
 dependencies = [
  "archivindex-serde",
  "bounded-static",
@@ -141,7 +141,7 @@ dependencies = [
 [[package]]
 name = "archivindex-cli-support"
 version = "0.1.0"
-source = "git+https://github.com/travisbrown/archivindex#7b548d3c1a6e246812266889ecac6645f161623c"
+source = "git+https://github.com/travisbrown/archivindex#c6e4f1e69b9992eaf0e2812d242b68deab4924ed"
 dependencies = [
  "clap",
  "ctrlc",
@@ -157,7 +157,7 @@ dependencies = [
 [[package]]
 name = "archivindex-digest"
 version = "0.1.0"
-source = "git+https://github.com/travisbrown/archivindex#7b548d3c1a6e246812266889ecac6645f161623c"
+source = "git+https://github.com/travisbrown/archivindex#c6e4f1e69b9992eaf0e2812d242b68deab4924ed"
 dependencies = [
  "data-encoding",
  "thiserror",
@@ -186,7 +186,7 @@ dependencies = [
 [[package]]
 name = "archivindex-http"
 version = "0.1.0"
-source = "git+https://github.com/travisbrown/archivindex#7b548d3c1a6e246812266889ecac6645f161623c"
+source = "git+https://github.com/travisbrown/archivindex#c6e4f1e69b9992eaf0e2812d242b68deab4924ed"
 dependencies = [
  "thiserror",
 ]
@@ -194,7 +194,7 @@ dependencies = [
 [[package]]
 name = "archivindex-http-client"
 version = "0.1.0"
-source = "git+https://github.com/travisbrown/archivindex#7b548d3c1a6e246812266889ecac6645f161623c"
+source = "git+https://github.com/travisbrown/archivindex#c6e4f1e69b9992eaf0e2812d242b68deab4924ed"
 dependencies = [
  "archivindex-http",
  "fluent-uri",
@@ -213,7 +213,7 @@ dependencies = [
 [[package]]
 name = "archivindex-http-client-challenge"
 version = "0.1.0"
-source = "git+https://github.com/travisbrown/archivindex#7b548d3c1a6e246812266889ecac6645f161623c"
+source = "git+https://github.com/travisbrown/archivindex#c6e4f1e69b9992eaf0e2812d242b68deab4924ed"
 dependencies = [
  "archivindex-http-client",
  "data-encoding",
@@ -228,7 +228,7 @@ dependencies = [
 [[package]]
 name = "archivindex-lines"
 version = "0.1.0"
-source = "git+https://github.com/travisbrown/archivindex#7b548d3c1a6e246812266889ecac6645f161623c"
+source = "git+https://github.com/travisbrown/archivindex#c6e4f1e69b9992eaf0e2812d242b68deab4924ed"
 dependencies = [
  "thiserror",
 ]
@@ -236,7 +236,7 @@ dependencies = [
 [[package]]
 name = "archivindex-publication"
 version = "0.1.0"
-source = "git+https://github.com/travisbrown/archivindex#7b548d3c1a6e246812266889ecac6645f161623c"
+source = "git+https://github.com/travisbrown/archivindex#c6e4f1e69b9992eaf0e2812d242b68deab4924ed"
 dependencies = [
  "tempfile",
  "thiserror",
@@ -245,7 +245,7 @@ dependencies = [
 [[package]]
 name = "archivindex-serde"
 version = "0.1.0"
-source = "git+https://github.com/travisbrown/archivindex#7b548d3c1a6e246812266889ecac6645f161623c"
+source = "git+https://github.com/travisbrown/archivindex#c6e4f1e69b9992eaf0e2812d242b68deab4924ed"
 dependencies = [
  "serde",
 ]
@@ -253,7 +253,7 @@ dependencies = [
 [[package]]
 name = "archivindex-surt"
 version = "0.1.0"
-source = "git+https://github.com/travisbrown/archivindex#7b548d3c1a6e246812266889ecac6645f161623c"
+source = "git+https://github.com/travisbrown/archivindex#c6e4f1e69b9992eaf0e2812d242b68deab4924ed"
 dependencies = [
  "bounded-static",
  "thiserror",
@@ -262,7 +262,7 @@ dependencies = [
 [[package]]
 name = "archivindex-test-support"
 version = "0.1.0"
-source = "git+https://github.com/travisbrown/archivindex#7b548d3c1a6e246812266889ecac6645f161623c"
+source = "git+https://github.com/travisbrown/archivindex#c6e4f1e69b9992eaf0e2812d242b68deab4924ed"
 dependencies = [
  "futures",
  "proptest",
@@ -711,20 +711,20 @@ dependencies = [
 
 [[package]]
 name = "bounded-static"
-version = "0.8.0"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0beb903daa49b43bcafb5d5eebe633f9ad638d8b16cd08f95fb05ee7bd099321"
+checksum = "5876854800120143ac425cb61609c2301ac97f901061173cd3a5e1e4effec7ec"
 dependencies = [
  "ahash",
  "bounded-static-derive",
- "chrono",
+ "jiff",
 ]
 
 [[package]]
 name = "bounded-static-derive"
-version = "0.8.0"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e0af050e27e5d57aa14975f97fe47a134c46a390f91819f23a625319a7111bfa"
+checksum = "f4a4d8abc30462fdc514f8bab47d95599cac135d75cdd1c080e802ae1a47df27"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -797,15 +797,6 @@ dependencies = [
  "cfg-if",
  "cpufeatures",
  "rand_core",
-]
-
-[[package]]
-name = "chrono"
-version = "0.4.46"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
-dependencies = [
- "num-traits",
 ]
 
 [[package]]
@@ -1118,7 +1109,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2150,7 +2141,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2392,7 +2383,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2450,7 +2441,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2780,7 +2771,7 @@ dependencies = [
  "getrandom 0.4.4",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2830,9 +2821,9 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tokio"
-version = "1.54.1"
+version = "1.55.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
+checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
 dependencies = [
  "bytes",
  "libc",
@@ -2840,7 +2831,7 @@ dependencies = [
  "pin-project-lite",
  "socket2",
  "tokio-macros",
- "windows-sys 0.61.2",
+ "windows-link 0.101.0",
 ]
 
 [[package]]
@@ -2998,9 +2989,9 @@ checksum = "8df9b6e13f2d32c91b9bd719c00d1958837bc7dec474d94952798cc8e69eeec3"
 
 [[package]]
 name = "tracing"
-version = "0.1.44"
+version = "0.1.45"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100"
+checksum = "9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77"
 dependencies = [
  "pin-project-lite",
  "tracing-core",
@@ -3271,7 +3262,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
